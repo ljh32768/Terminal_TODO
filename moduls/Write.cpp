@@ -25,6 +25,7 @@ std::filesystem::path getHomeDirectory()
 void add_write(std::string s)
 {
     std::filesystem::path f = getHomeDirectory() / "todo";
-    std::ofstream out(f,std::ios::app);
-    out << s << std::endl;
+
+    std::ofstream out(f, std::ios::app);
+    out << s  << std::endl;
 }

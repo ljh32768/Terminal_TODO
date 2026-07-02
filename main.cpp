@@ -3,6 +3,10 @@
 #include <string>
 #include "moduls/Write.h"
 #include "moduls/Read.h"
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+
 const std::string version = "v0.0.1";
 
 std::vector<std::string> parameters =
@@ -30,8 +34,18 @@ void operate(int sym)
     }
     case 2:// 对应 add
     {
+        std::tm local_safe;
+        std::time_t now = std::time(nullptr);
+        localtime_s(&local_safe, &now); // POSIX，Windows 用 localtime_s
+
         std::string s;
         std::cout << '<';
+
+        add_write("------------------------------------------------------------------------");
+        std::ostringstream oss;
+        oss << std::put_time(&local_safe, "%Y-%m-%d %H:%M");
+        add_write(oss.str());
+
         while (std::getline(std::cin, s))
         {
             if (s.empty())
@@ -39,6 +53,8 @@ void operate(int sym)
             add_write(s);
             std::cout << '<';
         }
+        
+        
         break;
     }
     case 3: // 对应 read
@@ -47,13 +63,14 @@ void operate(int sym)
         break;
     }default:
     {
-
+        break;
     }
     }
 }
 
 int main(int argc, char *argv[])
 {
+   
     for (int i = 1; i < argc; i++)
     {
         if (argv[i][0] != '-')
