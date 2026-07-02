@@ -1,7 +1,12 @@
 #pragma once
+#include "Base_operate.h"
 #include <fstream>
 #include <filesystem>
 
-std::filesystem::path getHomeDirectory();
-void add_write(std::string);
-
+class Writing : public Base_operate
+{
+public:
+    std::string name();
+    int operate();
+    int file_write(std::string s);
+};

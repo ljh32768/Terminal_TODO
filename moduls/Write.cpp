@@ -1,31 +1,45 @@
 #include "Write.h"
-std::filesystem::path getHomeDirectory()
+#include "Base_operate.h"
+
+
+
+std::string Writing::name()
 {
-#ifdef _WIN32
-    const char *home = std::getenv("USERPROFILE");
-    // 如果 USERPROFILE 不存在，尝试 HOMEDRIVE + HOMEPATH
-    if (!home)
-    {
-        const char *homeDrive = std::getenv("HOMEDRIVE");
-        const char *homePath = std::getenv("HOMEPATH");
-        if (homeDrive && homePath)
-        {
-            return std::string(homeDrive) + homePath;
-        }
-    }
-#else
-    const char *home = std::getenv("HOME");
-#endif
-    if (home)
-        return home;
-    // 若实在获取不到，退回到当前目录
-    return std::filesystem::current_path();
+    return "write";
 }
 
-void add_write(std::string s)
+int Writing::operate()
 {
-    std::filesystem::path f = getHomeDirectory() / "todo";
+    std::tm local_safe;
+    std::time_t now = std::time(nullptr);
+    localtime_s(&local_safe, &now); // POSIX，Windows 用 localtime_s
 
+    std::string s;
+    std::cout << '<';
+
+    file_write("------------------------------------------------------------------------");
+    
+
+    std::ostringstream oss;
+    oss << std::put_time(&local_safe, "%Y-%m-%d %H:%M");
+    file_write(oss.str());
+    file_write("");
+    while (std::getline(std::cin, s))
+    {
+        if (s.empty())
+            break;
+        file_write(s);
+        std::cout << '<';
+    }
+
+    return 0;
+}
+
+int Writing::file_write(std::string s)
+{
+    std::filesystem::path f =  Base_operate::getHomeDirectory() / "todo";
     std::ofstream out(f, std::ios::app);
+
     out << s  << std::endl;
+    return 0;
 }
