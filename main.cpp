@@ -7,38 +7,26 @@
 #include "moduls/Base_operate.h"
 #include "moduls/Version.h"
 #include "moduls/Help.h"
+#include "moduls/Delete.h"
 #include <ctime>
 #include <iomanip>
 #include <sstream>
-
-const std::string version = "v0.0.1";
 
 std::vector<Base_operate*> operations = {
     new Writing(), 
     new Reading(),
     new Version(),
-    new Help()
+    new Help(),
+    new Delete()
 };
 
 std::unordered_map<char, int> abb =
     {
-        {
-            'w',
-            0
-        },
-        {
-            'r',
-            1
-        },
-        {
-            'v',
-            2
-        },
-        {
-            'h',
-            3
-        }
-
+        {'w', 0},
+        {'r', 1},
+        {'v', 2},
+        {'h', 3},
+        {'d', 4}
     };
 
 
