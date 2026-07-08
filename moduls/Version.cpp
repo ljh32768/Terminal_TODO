@@ -9,7 +9,7 @@ std::string Version::name()
 
 std::string Version::getVersion()
 {
-    return "v0.0.1";
+    return "v0.0.2";
 }
 
 int Version::operate()
